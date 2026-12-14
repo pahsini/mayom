@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>การบ้าน AI — ผู้ช่วยการเรียนรู้</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+:root{--ink:#252344;--muted:#777694;--purple:#7665e8;--pink:#ef8fc7;--cyan:#83dce5;--paper:#f5f3ff}
+*{box-sizing:border-box}body{margin:0;font-family:'Prompt',sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 8%,#fff 0,#f8f6ff 28%,#eeeaff 72%,#e8e4fb 100%);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;width:420px;height:420px;border-radius:50%;background:#d9d2ff;filter:blur(85px);opacity:.55;top:-160px;right:-100px;z-index:-1}
+body:after{content:"";position:fixed;width:380px;height:380px;border-radius:50%;background:#c8f3f2;filter:blur(90px);opacity:.55;bottom:-170px;left:-120px;z-index:-1}
+header{max-width:1180px;margin:auto;padding:24px 26px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center;font-weight:700;font-size:21px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#a89bff,#6857d9);box-shadow:inset 4px 4px 8px #ffffff88,inset -5px -6px 10px #4e42b477,0 9px 18px #7164c455;display:grid;place-items:center;color:white;font-size:22px}
+nav{display:flex;gap:24px;color:#777493;font-size:14px}nav a{text-decoration:none;color:inherit}nav a:hover{color:var(--purple)}
+.pill{background:#fff9;border:1px solid #fff;padding:10px 16px;border-radius:30px;box-shadow:0 5px 15px #7665e81c;color:#6256c6;font-size:13px}
+main{max-width:1180px;margin:22px auto 70px;padding:0 26px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;padding:34px 0 46px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#7465d7;background:#fff9;padding:8px 14px;border-radius:30px;font-size:12px;box-shadow:0 5px 16px #6f61c51a}
+h1{font-family:'Kanit',sans-serif;font-size:clamp(38px,5vw,62px);line-height:1.16;margin:19px 0 14px;letter-spacing:-1px}
+h1 span{background:linear-gradient(100deg,#7764e8,#df86c4);-webkit-background-clip:text;color:transparent}
+.lead{color:var(--muted);line-height:1.9;max-width:540px;font-size:15px}
+.hero-actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+button{font-family:inherit;border:0;cursor:pointer;transition:.2s}
+.primary{background:linear-gradient(135deg,#8b7bf3,#6857d9);color:white;padding:13px 22px;border-radius:15px;box-shadow:0 10px 20px #7665e855,inset 2px 2px 5px #ffffff66;font-weight:500}
+.primary:hover{transform:translateY(-3px);box-shadow:0 14px 25px #7665e866}
+.secondary{background:#ffffffb8;color:#6559c7;padding:13px 20px;border-radius:15px;border:1px solid #fff;box-shadow:0 7px 17px #5147a01c}
+.art{height:360px;position:relative;display:grid;place-items:center;perspective:800px}
+.orb{width:235px;height:235px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff 0,#d8d1ff 16%,#9a8af1 47%,#6858d6 78%,#5144b9 100%);box-shadow:inset -18px -22px 32px #4d43a966,inset 12px 12px 24px #ffffffb8,0 35px 55px #6c5bc455;position:absolute;transform:rotateX(12deg)}
+.orb:after{content:"✦";position:absolute;color:#fff;font-size:90px;left:72px;top:53px;text-shadow:0 4px 15px #fff}
+.float-card{position:absolute;background:#ffffffc9;backdrop-filter:blur(14px);border:1px solid #fff;border-radius:20px;padding:15px 18px;box-shadow:0 18px 35px #5147a02b;transform:rotate(-7deg);font-size:13px}
+.float-card strong{display:block;font-size:15px;margin-bottom:5px}.fc1{top:40px;left:4px}.fc2{right:0;bottom:43px;transform:rotate(7deg)}.mini-icon{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:linear-gradient(145deg,#d8f8f5,#8bdce1);margin-right:7px}
+.section-title{display:flex;align-items:end;justify-content:space-between;margin:18px 0 18px}.section-title h2{font-family:'Kanit';font-size:28px;margin:0}.section-title p{margin:0;color:var(--muted);font-size:13px}
+.workspace{display:grid;grid-template-columns:1.25fr .75fr;gap:20px}
+.panel{background:#ffffffa8;border:1px solid #fff;border-radius:24px;padding:24px;box-shadow:0 15px 40px #6357a51b,inset 1px 1px 0 #fff;backdrop-filter:blur(12px)}
+.panel h3{font-family:'Kanit';font-size:20px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 18px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.tab{padding:8px 13px;border-radius:11px;background:#f0edff;color:#7b70b7;font-size:12px}.tab.active{background:linear-gradient(135deg,#8878ef,#6d5cda);color:#fff;box-shadow:0 6px 13px #7665e844}
+textarea{width:100%;min-height:145px;resize:vertical;border:1px solid #e5e0fb;border-radius:16px;padding:15px;font:14px/1.8 'Prompt';color:var(--ink);background:#fffdfd;outline:none}textarea:focus{border-color:#9d91f1;box-shadow:0 0 0 4px #9486ed1c}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}.select{border:1px solid #e6e1fb;border-radius:12px;background:#fff;padding:10px 12px;color:#6e6797;font:12px 'Prompt'}
+.result{margin-top:17px;border-radius:16px;background:linear-gradient(135deg,#f4f1ff,#effcfc);padding:16px;display:none;line-height:1.8;font-size:13px;white-space:pre-wrap}.result.show{display:block}.result b{color:#6858d6}
+.tools{display:grid;gap:12px}.tool{display:flex;align-items:center;gap:13px;padding:14px;border-radius:17px;background:#fff9;border:1px solid #fff;box-shadow:0 6px 17px #6559a010}.tool-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:19px;box-shadow:inset 2px 2px 5px #fff9,inset -3px -4px 7px #00000010}.tool:nth-child(1) .tool-icon{background:#e7e1ff}.tool:nth-child(2) .tool-icon{background:#dff8f4}.tool:nth-child(3) .tool-icon{background:#ffe7f4}.tool:nth-child(4) .tool-icon{background:#fff0d8}.tool strong{font-size:13px}.tool small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.note{margin-top:16px;font-size:11px;color:#8d89a8;line-height:1.7}
+footer{text-align:center;color:#9691b2;font-size:11px;padding:28px}
+@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:15px}.art{height:270px}.orb{width:185px;height:185px}.orb:after{font-size:70px;left:58px;top:42px}.workspace{grid-template-columns:1fr}.fc1{left:2%}.fc2{right:2%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">✦</div>การบ้าน<span style="color:#8878e9">AI</span></div>
+ <nav><a href="#home">หน้าแรก</a><a href="#workspace">เริ่มใช้งาน</a><a href="#features">เครื่องมือ</a></nav>
+ <div class="pill">✧ เรียนรู้ได้ทุกวัน</div>
+</header>
+<main id="home">
+ <section class="hero">
+  <div>
+   <div class="eyebrow">✦ YOUR SMART STUDY COMPANION</div>
+   <h1>การบ้านยากแค่ไหน<br>ให้ <span>AI ช่วยคิด</span></h1>
+   <p class="lead">ผู้ช่วยการเรียนรู้ที่ช่วยอธิบายโจทย์ สรุปบทเรียน และแนะนำแนวทางทำงานอย่างเป็นขั้นตอน เข้าใจง่าย และเรียนรู้ได้ด้วยตัวเอง</p>
+   <div class="hero-actions"><button class="primary" onclick="document.querySelector('#question').focus()">เริ่มถาม AI <span>↗</span></button><button class="secondary" onclick="document.querySelector('#features').scrollIntoView({behavior:'smooth'})">ดูเครื่องมือ</button></div>
+  </div>
+  <div class="art"><div class="orb"></div><div class="float-card fc1"><strong>✧ Study smarter</strong><span style="color:#8580a2">เรียนรู้อย่างมีไอเดีย</span></div><div class="float-card fc2"><strong><span class="mini-icon">✎</span>พร้อมช่วยเสมอ</strong><span style="color:#8580a2">ถามได้ทุกวิชา ทุกเวลา</span></div></div>
+ </section>
+ <div class="section-title" id="workspace"><div><h2>พื้นที่ช่วยทำการบ้าน</h2><p>พิมพ์โจทย์หรือสิ่งที่อยากให้ช่วยได้เลย</p></div><span class="pill">✦ AI workspace</span></div>
+ <section class="workspace">
+  <div class="panel">
+   <h3>ถามคำถามของคุณ</h3><p class="sub">เลือกวิธีช่วยเหลือ แล้วใส่รายละเอียดโจทย์</p>
+   <div class="tabs"><button class="tab active" data-mode="อธิบายโจทย์">อธิบายโจทย์</button><button class="tab" data-mode="สรุปบทเรียน">สรุปบทเรียน</button><button class="tab" data-mode="ตรวจคำตอบ">ตรวจคำตอบ</button><button class="tab" data-mode="ระดมไอเดีย">ระดมไอเดีย</button></div>
+   <textarea id="question" placeholder="ตัวอย่าง: ช่วยอธิบายเรื่องการสังเคราะห์ด้วยแสงแบบเข้าใจง่าย พร้อมยกตัวอย่าง..."></textarea>
+   <div class="controls"><select class="select" id="level"><option>ระดับมัธยมศึกษา</option><option>ระดับประถมศึกษา</option><option>ระดับมหาวิทยาลัย</option><option>อธิบายแบบง่ายมาก</option></select><button class="primary" id="ask">✦ ช่วยฉันเริ่มต้น</button></div>
+   <div class="result" id="result"></div>
+   <p class="note">* ตัวอย่างหน้าเว็บไซต์นี้เป็นต้นแบบส่วนติดต่อผู้ใช้ ปุ่มจะแสดงแนวทางการเขียนคำสั่ง (Prompt) สำหรับนำไปใช้กับ AI จริง ยังไม่ได้เชื่อมต่อ API</p>
+  </div>
+  <aside class="panel" id="features"><h3>เครื่องมือของฉัน</h3><p class="sub">ตัวช่วยให้การเรียนเป็นเรื่องง่ายขึ้น</p><div class="tools">
+   <div class="tool"><div class="tool-icon">📘</div><div><strong>สรุปบทเรียน</strong><small>ย่อเนื้อหาให้กระชับ เข้าใจง่าย</small></div></div>
+   <div class="tool"><div class="tool-icon">🧠</div><div><strong>อธิบายทีละขั้น</strong><small>แยกโจทย์ยากให้เป็นขั้นตอน</small></div></div>
+   <div class="tool"><div class="tool-icon">✍️</div><div><strong>ช่วยเขียนและเรียบเรียง</strong><small>จัดโครงสร้างรายงานและเรียงความ</small></div></div>
+   <div class="tool"><div class="tool-icon">🔎</div><div><strong>ตรวจทานคำตอบ</strong><small>ช่วยหาจุดที่ควรแก้ไขและพัฒนา</small></div></div>
+  </div></aside>
+ </section>
+</main>
+<footer>✦ การบ้าน AI · เรียนรู้ด้วยความเข้าใจ ไม่ใช่แค่ลอกคำตอบ ✦</footer>
+<script>
+let mode='อธิบายโจทย์';
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');mode=t.dataset.mode}));
+document.querySelector('#ask').addEventListener('click',()=>{
+ const q=document.querySelector('#question').value.trim(), level=document.querySelector('#level').value, box=document.querySelector('#result');
+ if(!q){box.textContent='กรุณาพิมพ์โจทย์หรือเนื้อหาที่ต้องการให้ช่วยก่อนนะ';box.classList.add('show');return}
+ const prompts={
+ 'อธิบายโจทย์':'ช่วยอธิบายโจทย์นี้ทีละขั้นตอน ใช้ภาษาที่เข้าใจง่าย พร้อมยกตัวอย่าง และสรุปวิธีคิดท้ายคำตอบ',
+ 'สรุปบทเรียน':'ช่วยสรุปเนื้อหานี้เป็นหัวข้อสำคัญ ใช้ภาษากระชับ พร้อมคำศัพท์สำคัญและตัวอย่าง',
+ 'ตรวจคำตอบ':'ช่วยตรวจคำตอบนี้ ระบุส่วนที่ถูกต้อง จุดที่ผิดหรือยังไม่ครบ พร้อมอธิบายเหตุผลและแนวทางแก้ไข',
+ 'ระดมไอเดีย':'ช่วยเสนอไอเดียหลายแนวทาง พร้อมโครงร่างและข้อดีของแต่ละแนวทาง โดยไม่เขียนแทนทั้งหมด'
+ };
+ box.innerHTML='<b>คำสั่งสำหรับนำไปใช้กับ AI</b><br>'+prompts[mode]+'<br><br><b>ระดับ:</b> '+level+'<br><b>โจทย์ของฉัน:</b><br>'+q.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'<br><br><span style="color:#7665e8">เคล็ดลับ: ลองขอให้ AI ถามกลับเมื่อข้อมูลไม่พอ และตรวจสอบคำตอบกับหนังสือเรียนอีกครั้ง</span>';
+ box.classList.add('show');
+});
+</script>
+</body>
+</html>
